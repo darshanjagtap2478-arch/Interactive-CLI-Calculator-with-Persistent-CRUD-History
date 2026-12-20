@@ -69,7 +69,7 @@ while True:
       if b == 0:
         tprint("Error: Division by zero not allowed !!")
       else:
-        result = (a // b)
+        result = int(a // b)
     case '%':
       if b == 0:
         tprint("Error: Division by zero not allowed !!")
@@ -90,23 +90,26 @@ while True:
       tprint("Error: Yes or No only !!")
       
   if again.lower() != 'yes':
-    tprint(f"\n {name} Calculation History: \n")
-    for item in history:
-      tprint(item)
+    if not history:
+      tprint("\n No valid calculations were made !")
+    else  
+      tprint(f"\n {name} Calculation History: \n")
+      for item in history:
+        tprint(item)
 
-    while True:
-      choice = tinput("Do you want to save the calculation history into an .txt file: Yes or No only: ")
-      if choice.lower() in ('yes','no'):
-        break
-      else:
-        tprint("Error: Yes or No only !")
+      while True:
+        choice = tinput("Do you want to save the calculation history into an .txt file: Yes or No only: ")
+        if choice.lower() in ('yes','no'):
+          break
+        else:
+          tprint("Error: Yes or No only !")
 
-    if choice.lower() == 'yes':
-      with open('calhistory.txt', 'a') as file:
-        file.write(f"\n---{name}'s session ({time.ctime()})---\n")
-        for item in history:
-          file.write(item + '\n')
-      tprint("Calculation Session saved in the calhistory.txt file")
+      if choice.lower() == 'yes':
+        with open('calhistory.txt', 'a') as file:
+          file.write(f"\n---{name}'s session ({time.ctime()})---\n")
+          for item in history:
+            file.write(item + '\n')
+        tprint("Calculation Session saved in the calhistory.txt file")
 
     while True:
       view = tinput("Do you want to see the calculation history: Yes or No only: ")
