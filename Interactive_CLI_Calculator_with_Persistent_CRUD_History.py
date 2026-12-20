@@ -160,13 +160,14 @@ while True:
         break
       else:
         tprint("Error: Yes or No only !")
-      if reuse.lower() == 'yes':
-        a = result
-        prev = True
-      else:
-        prev = False
-  else:
-    prev = False
+      
+    if reuse.lower() == 'yes':
+      a = result
+      prev = True
+    else:
+      prev = False
+else:
+  prev = False
     
     
     
