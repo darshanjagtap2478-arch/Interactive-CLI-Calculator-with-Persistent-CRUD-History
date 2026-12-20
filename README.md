@@ -26,4 +26,5 @@ How to Run
 bash
 python Interactive_CLI_Calculator_with_Persistent_CRUD_History.py
 Use code with caution.
+
 (Note: calhistory.txt is created automatically in the same folder the first time you choose to save a session.)
