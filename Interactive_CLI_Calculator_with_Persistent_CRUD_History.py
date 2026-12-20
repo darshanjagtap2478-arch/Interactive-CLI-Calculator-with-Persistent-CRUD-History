@@ -92,7 +92,7 @@ while True:
   if again.lower() != 'yes':
     if not history:
       tprint("\n No valid calculations were made !")
-    else  
+    else:  
       tprint(f"\n {name} Calculation History: \n")
       for item in history:
         tprint(item)
@@ -169,8 +169,8 @@ while True:
       prev = True
     else:
       prev = False
-else:
-  prev = False
+  else:
+    prev = False
     
     
     
