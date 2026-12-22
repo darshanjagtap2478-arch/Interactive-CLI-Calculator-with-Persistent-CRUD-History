@@ -67,7 +67,11 @@ while True:
       result = a * b
     case '**':
       try:
-        result = a ** b
+        temp = a ** b
+        if isinstance(temp, complex):
+          tprint("Error: Negative base with fractional exponent is not supported!")
+        else:
+          result = a ** b
       except OverflowError:
         tprint("Error: Result value is too large to store")
     case '/':
