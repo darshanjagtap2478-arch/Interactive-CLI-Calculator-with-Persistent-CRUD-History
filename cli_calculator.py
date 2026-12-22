@@ -1,3 +1,4 @@
+import math
 import time
 
 def tprint(text, delay=0.03):
@@ -17,9 +18,9 @@ history = []
 prev = False
 
 tprint("Hello, Myself Darshan. What's your name ?")
-name = tinput("Enter Your First Name: ")
-tprint(f"Nice to talk with you {name}, this is my first python project, an interactive calculator!!")
-tprint(f"\n Why dont you test it {name}, give it any simple linear equation of your choice to solve \n")
+name = tinput("Enter Your Name: ")
+tprint(f"Nice to meet you {name}, this is my first python project, an interactive calculator!!")
+tprint(f"\nWhy dont you test it {name}, give it any simple equation to solve \n")
 
 while True:
   result = None
@@ -28,25 +29,31 @@ while True:
     while True:
       try:
         a = float(tinput("Enter First Number of the Equation: "))
-        break
+        if math.isfinite(a) == True:
+          break
+        else:
+          tprint("Error: Enter a finite number!")
       except ValueError:
-        tprint("Error: Enter an number !")
+        tprint("Error: Enter a number !")
   
   while True:
     o = tinput("Enter the operator used in the equation: ")
     if o in ('+','-','*','**','/','//','%'):
       break
     else:
-      tprint("Error: Enter an valid Operator !")
+      tprint("Error: Enter a valid Operator !")
       
   while True:
     try:
       b = float(tinput("Enter Second Number of the Equation: "))
-      break
+      if math.isfinite(b) == True:
+        break
+      else:
+        tprint("Error: Enter a finite number !")
     except ValueError:
-      tprint("Error: Enter an number !")
+      tprint("Error: Enter a number !")
   
-  tprint("Great equation, now let the calculator solve it!!")
+  tprint("Great equation, now let it solve!!")
   tprint("...")
   tprint("...")
 
@@ -59,7 +66,10 @@ while True:
     case '*':
       result = a * b
     case '**':
-      result = a ** b
+      try:
+        result = a ** b
+      except OverflowError:
+        tprint("Error: Result value is too large to store")
     case '/':
       if b == 0:
         tprint("Error: Division by zero not allowed !!")
@@ -76,14 +86,14 @@ while True:
       else:
         result = (a % b)
     case _:
-      tprint("Error: Choose an valid  operator !!")
+      tprint("Error: Choose a valid  operator !!")
   
   if result is not None:    
-    tprint(f"Answer of the Following Equation: {a} {o} {b} is: {result}")
+    tprint(f"Result: {a} {o} {b} is: {result}")
     history.append(f"{a} {o} {b} = {result}")
 
   while True:
-    again = tinput("Do you want to test it more ? Yes or No only: ")
+    again = tinput("Do you want to test it again? Yes or No only: ")
     if again.lower() in ('yes','no'):
       break
     else:
@@ -91,14 +101,14 @@ while True:
       
   if again.lower() != 'yes':
     if not history:
-      tprint("\n No valid calculations were made !")
+      tprint("\nNo valid calculations were made !")
     else:  
-      tprint(f"\n {name} Calculation History: \n")
+      tprint(f"\n {name}'s Calculation History: \n")
       for item in history:
         tprint(item)
 
       while True:
-        choice = tinput("Do you want to save the calculation history into an .txt file: Yes or No only: ")
+        choice = tinput("Do you want to save the calculation history into a .txt file? Yes or No only: ")
         if choice.lower() in ('yes','no'):
           break
         else:
@@ -112,7 +122,7 @@ while True:
         tprint("Calculation Session saved in the calhistory.txt file")
 
     while True:
-      view = tinput("Do you want to see the calculation history: Yes or No only: ")
+      view = tinput("Do you want to see the calculation history? Yes or No only: ")
       if view.lower() in ('yes','no'):
         break
       else:
@@ -125,40 +135,50 @@ while True:
         if not lines:
           tprint("No saved history!")
         else:
-          for index, line in enumerate(lines, start=1):
-            tprint(f"{index}. {line.strip()}")
-
-          while True:
-            delet = tinput("Do you want to delet an particular line in the file: Yes or No only: ")
-            if delet.lower() in ('yes','no'):
-              break
+          value_indices = []
+          for index, line in enumerate(lines):
+            clean = line.strip()
+            if clean == "" or clean.startswith("---"):
+              tprint(f"{clean}")
             else:
-              tprint("Error: Yes or No only !")
-
-          if delet.lower() == 'yes':
+              value_indices.append(index)
+              tprint(f"{len(value_indices)}. {clean}")
+          if not value_indices:
+            tprint("No History Detected")
+          else:
             while True:
-              try:
-                line_num = int(tinput("Enter which line to delete from the file: "))
-                if 1 <= line_num <= len(lines):
-                  removed = lines.pop(line_num - 1)
-                  with open('calhistory.txt','w') as file:
-                    file.writelines(lines)
-                  tprint(f"Deleted the line: {removed.strip()}")
-                  break
-                else:
-                  tprint(f"Enter the correct number of line, from the range 1 to {len(lines)}")
-              except ValueError:
-                tprint(f"Error: Enter the correct number of line, from the range 1 to {len(lines)}")
+              delet = tinput("Do you want to delete a particular line in the file? Yes or No only: ")
+              if delet.lower() in ('yes','no'):
+                break
+              else:
+                tprint("Error: Yes or No only !")
+  
+            if delet.lower() == 'yes':
+              while True:
+                try:
+                  line_num = int(tinput("Enter line no. to delete from the file: "))
+                  
+                  if 1 <= line_num <= len(value_indices):
+                    real_index = value_indices[line_num - 1]
+                    removed = lines.pop(real_index)
+                    with open('calhistory.txt','w') as file:
+                      file.writelines(lines)
+                    tprint(f"Deleted the line: {removed.strip()}")
+                    break
+                  else:
+                    tprint(f"Error: Enter the correct number of line, from the range 1 to {len(value_indices)}")
+                except ValueError:
+                  tprint(f"Error: Enter the correct number of line, from the range 1 to {len(value_indices)}")
         
       except FileNotFoundError:
         tprint("No saved history")
     
-    tprint(f"Thanks {name}, for testing my first project !!")
+    tprint(f"Thanks {name}, for testing!!")
     break
      
   if again.lower() == 'yes' and result is not None:
     while True:
-      reuse = tinput(f"Do you want to perform operation on previous result value: {result}: Yes or No only: ")
+      reuse = tinput(f"Do you want to perform operation on previous result: {result}? Yes or No only: ")
       if reuse.lower() in ('yes','no'):
         break
       else:
